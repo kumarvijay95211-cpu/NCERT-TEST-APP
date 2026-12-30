@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NCERT Test App (Class 6–12)</title>
+  <title>एनसीईआरटी टेस्ट ऐप (कक्षा 6–12)</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif; }
     body { margin: 0; background: #f3f6fb; color: #162032; }
     header { background: #0f4c81; color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
     .container { max-width: 820px; margin: 16px auto; padding: 0 14px 30px; }
     .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 4px 16px rgba(15, 76, 129, 0.08); margin-bottom: 14px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-top: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px; margin-top: 12px; }
     .nav-btn { background: #eef5fc; border: 1.5px solid #cbd9ea; color: #0f4c81; border-radius: 12px; padding: 16px 12px; font-size: 15px; font-weight: 700; cursor: pointer; text-align: center; transition: 0.15s; }
     .nav-btn:hover, .nav-btn:active { background: #0f4c81; color: #fff; border-color: #0f4c81; }
-    .chapter-btn { text-align: left; display: flex; justify-content: space-between; align-items: center; width: 100%; background: #f8fafc; border: 1.5px solid #dce6f2; color: #162032; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; font-size: 15px; font-weight: 600; cursor: pointer; }
-    .chapter-btn span { font-size: 12px; background: #e6f0fa; color: #0f4c81; padding: 4px 8px; border-radius: 999px; }
+    .chapter-btn { text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; background: #f8fafc; border: 1.5px solid #dce6f2; color: #162032; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .chapter-btn span { font-size: 12px; background: #e6f0fa; color: #0f4c81; padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
     .back-btn { background: #e2e8f0; color: #1e293b; border: none; border-radius: 8px; padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 10px; }
     .breadcrumb { font-size: 13px; color: #475569; margin-bottom: 6px; font-weight: 500; }
     .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; font-size: 13px; }
@@ -39,41 +39,41 @@
 </head>
 <body>
   <header>
-    <strong>NCERT MCQ Test Series</strong>
-    <span id="headerInfo" style="font-size:13px;">Class 6–12</span>
+    <strong>एनसीईआरटी एमसीक्यू टेस्ट सीरीज़</strong>
+    <span id="headerInfo" style="font-size:13px;">कक्षा 6–12</span>
   </header>
 
   <div class="container">
-    <!-- Step 1: Class Selection -->
+    <!-- चरण 1: कक्षा चुनें -->
     <div id="classView" class="card">
-      <h2 style="margin:0 0 6px;">Select Your Class</h2>
-      <p style="margin:0; font-size:14px; color:#475569;">Apni class chuno aur subject-wise test shuru karo.</p>
+      <h2 style="margin:0 0 6px;">अपनी कक्षा चुनें</h2>
+      <p style="margin:0; font-size:14px; color:#475569;">कक्षा चुनें, फिर विषय और अध्याय के अनुसार टेस्ट शुरू करें।</p>
       <div id="classGrid" class="grid"></div>
     </div>
 
-    <!-- Step 2: Subject Selection -->
+    <!-- चरण 2: विषय चुनें -->
     <div id="subjectView" class="card hidden">
-      <button class="back-btn" onclick="goClasses()">← Back to Classes</button>
+      <button class="back-btn" onclick="goClasses()">← कक्षाओं पर वापस जाएं</button>
       <div class="breadcrumb" id="subjectCrumb"></div>
-      <h2 style="margin:4px 0 6px;">Select Subject</h2>
+      <h2 style="margin:4px 0 6px;">विषय चुनें</h2>
       <div id="subjectGrid" class="grid"></div>
     </div>
 
-    <!-- Step 3: Chapter Selection -->
+    <!-- चरण 3: अध्याय चुनें -->
     <div id="chapterView" class="card hidden">
-      <button class="back-btn" onclick="goSubjects()">← Back to Subjects</button>
+      <button class="back-btn" onclick="goSubjects()">← विषयों पर वापस जाएं</button>
       <div class="breadcrumb" id="chapterCrumb"></div>
-      <h2 style="margin:4px 0 12px;">Select Chapter</h2>
+      <h2 style="margin:4px 0 12px;">अध्याय चुनें</h2>
       <div id="chapterList"></div>
     </div>
 
-    <!-- Step 4: Test Screen -->
+    <!-- चरण 4: टेस्ट स्क्रीन -->
     <div id="testView" class="hidden">
       <div class="card">
-        <button class="back-btn" onclick="goChapters()">← Back to Chapters</button>
+        <button class="back-btn" onclick="goChapters()">← अध्यायों पर वापस जाएं</button>
         <div class="breadcrumb" id="testCrumb"></div>
         <div class="meta">
-          <span class="badge" id="qCounter">Q 1 / 1</span>
+          <span class="badge" id="qCounter">प्रश्न 1 / 1</span>
           <span class="badge">+1 / -0.25</span>
           <span class="badge timer" id="timer">05:00</span>
         </div>
@@ -81,117 +81,445 @@
         <div id="optionsBox"></div>
         <div id="explanationBox" class="explanation hidden"></div>
         <div class="actions">
-          <button class="act btn-secondary" onclick="prevQ()">Previous</button>
-          <button class="act btn-secondary" onclick="clearQ()">Clear</button>
-          <button class="act btn-primary" onclick="nextQ()">Save & Next</button>
-          <button class="act btn-success" onclick="submitTest()">Submit Test</button>
+          <button class="act btn-secondary" onclick="prevQ()">पिछला</button>
+          <button class="act btn-secondary" onclick="clearQ()">साफ़ करें</button>
+          <button class="act btn-primary" onclick="nextQ()">सेव और अगला</button>
+          <button class="act btn-success" onclick="submitTest()">टेस्ट जमा करें</button>
         </div>
       </div>
 
       <div class="card">
-        <strong>Question Palette</strong>
+        <strong>प्रश्न पैलेट</strong>
         <div class="palette" id="paletteBox"></div>
       </div>
 
       <div id="resultCard" class="card hidden">
-        <h3 style="margin-top:0;">Test Summary</h3>
+        <h3 style="margin-top:0;">टेस्ट परिणाम</h3>
         <p id="scoreText"></p>
-        <button class="act btn-primary" onclick="reviewAnswers()">Review Answers</button>
-        <button class="act btn-secondary" onclick="restartTest()">Reattempt</button>
+        <button class="act btn-primary" onclick="reviewAnswers()">उत्तर देखें</button>
+        <button class="act btn-secondary" onclick="restartTest()">दोबारा दें</button>
       </div>
     </div>
   </div>
 
   <script>
-    // Data structure: Class -> Subject -> Chapter -> Questions
     const ncertData = {
-      "Class 6": {
-        "Science": {
-          "Ch 1: Components of Food": [
-            { q: "Which nutrient mainly gives energy to our body?", options: ["Proteins", "Carbohydrates", "Vitamins", "Water"], answer: 1, explanation: "Carbohydrates and fats are energy-giving foods." },
-            { q: "Deficiency of Vitamin C causes:", options: ["Rickets", "Scurvy", "Beriberi", "Goitre"], answer: 1, explanation: "Scurvy is caused by lack of Vitamin C." }
-          ]
+      "कक्षा 6": {
+        "विज्ञान (जिज्ञासा)": {
+          "अध्याय 1: विज्ञान की अद्भुत दुनिया": [],
+          "अध्याय 2: सजीव जगत में विविधता": [],
+          "अध्याय 3: उचित आहार: स्वस्थ शरीर का मार्ग": [],
+          "अध्याय 4: चुंबकों को जानें": [],
+          "अध्याय 5: लंबाई एवं गति का मापन": [],
+          "अध्याय 6: हमारे आसपास की सामग्री": [],
+          "अध्याय 7: ताप एवं उसका मापन": [],
+          "अध्याय 8: जल की विभिन्न अवस्थाओं की यात्रा": [],
+          "अध्याय 9: दैनिक जीवन में पृथक्करण विधियाँ": [],
+          "अध्याय 10: सजीव: विशेषताओं की खोज": [],
+          "अध्याय 11: प्रकृति के अनमोल उपहार": [],
+          "अध्याय 12: पृथ्वी से परे": []
         },
-        "Maths": {
-          "Ch 1: Knowing Our Numbers": [
-            { q: "How many thousands make a lakh?", options: ["10", "100", "1000", "10000"], answer: 1, explanation: "100 × 1,000 = 1,00,000 (1 lakh)." }
-          ]
+        "गणित (गणित प्रकाश)": {
+          "अध्याय 1: गणित में पैटर्न": [],
+          "अध्याय 2: रेखाएँ और कोण": [],
+          "अध्याय 3: संख्याओं का खेल": [],
+          "अध्याय 4: आँकड़ों का प्रबंधन और प्रस्तुतीकरण": [],
+          "अध्याय 5: अभाज्य समय": [],
+          "अध्याय 6: परिमाप और क्षेत्रफल": [],
+          "अध्याय 7: भिन्न": [],
+          "अध्याय 8: रचनाओं के साथ खेलना": [],
+          "अध्याय 9: सममिति": [],
+          "अध्याय 10: शून्य का दूसरा पहलू": []
+        },
+        "सामाजिक विज्ञान": {
+          "अध्याय 1: पृथ्वी पर स्थानों की स्थिति": [],
+          "अध्याय 2: महासागर और महाद्वीप": [],
+          "अध्याय 3: स्थलरूप और जीवन": [],
+          "अध्याय 4: इतिहास की समय-रेखा और स्रोत": [],
+          "अध्याय 5: इंडिया, दैट इज़ भारत": [],
+          "अध्याय 6: भारतीय सभ्यता का आरंभ": [],
+          "अध्याय 7: भारत की सांस्कृतिक जड़ें": [],
+          "अध्याय 8: विविधता में एकता": [],
+          "अध्याय 9: परिवार और समुदाय": [],
+          "अध्याय 10: आधारभूत लोकतंत्र – भाग 1: शासन": [],
+          "अध्याय 11: आधारभूत लोकतंत्र – भाग 2: ग्रामीण क्षेत्रों में स्थानीय सरकार": [],
+          "अध्याय 12: आधारभूत लोकतंत्र – भाग 3: शहरी क्षेत्रों में स्थानीय सरकार": [],
+          "अध्याय 13: कार्य का महत्व": [],
+          "अध्याय 14: हमारे आसपास की आर्थिक गतिविधियाँ": []
         }
       },
-      "Class 7": {
-        "Science": {
-          "Ch 1: Nutrition in Plants": [
-            { q: "The green pigment present in leaves is:", options: ["Haemoglobin", "Chlorophyll", "Melanin", "Insulin"], answer: 1, explanation: "Chlorophyll captures sunlight for photosynthesis." }
-          ]
+      "कक्षा 7": {
+        "विज्ञान": {
+          "अध्याय 1: पादपों में पोषण": [],
+          "अध्याय 2: प्राणियों में पोषण": [],
+          "अध्याय 3: ऊष्मा": [],
+          "अध्याय 4: अम्ल, क्षारक और लवण": [],
+          "अध्याय 5: भौतिक एवं रासायनिक परिवर्तन": [],
+          "अध्याय 6: जीवों में श्वसन": [],
+          "अध्याय 7: जंतुओं और पादप में परिवहन": [],
+          "अध्याय 8: पादप में जनन": [],
+          "अध्याय 9: गति एवं समय": [],
+          "अध्याय 10: विद्युत धारा एवं इसके प्रभाव": [],
+          "अध्याय 11: प्रकाश": [],
+          "अध्याय 12: वन: हमारी जीवन रेखा": [],
+          "अध्याय 13: अपशिष्ट जल की कहानी": []
         },
-        "Maths": {
-          "Ch 1: Integers": [
-            { q: "What is (-5) + (-3)?", options: ["8", "-8", "2", "-2"], answer: 1, explanation: "Adding two negative integers gives a negative sum: -8." }
-          ]
+        "गणित": {
+          "अध्याय 1: पूर्णांक": [],
+          "अध्याय 2: भिन्न एवं दशमलव": [],
+          "अध्याय 3: आँकड़ों का प्रबंधन": [],
+          "अध्याय 4: सरल समीकरण": [],
+          "अध्याय 5: रेखा एवं कोण": [],
+          "अध्याय 6: त्रिभुज और उसके गुण": [],
+          "अध्याय 7: राशियों की तुलना": [],
+          "अध्याय 8: परिमेय संख्याएँ": [],
+          "अध्याय 9: परिमाप और क्षेत्रफल": [],
+          "अध्याय 10: बीजीय व्यंजक": [],
+          "अध्याय 11: घातांक और घात": [],
+          "अध्याय 12: सममिति": [],
+          "अध्याय 13: ठोस आकारों का चित्रण": []
+        },
+        "इतिहास": {
+          "अध्याय 1: हज़ार वर्षों के दौरान हुए परिवर्तनों की पड़ताल": [],
+          "अध्याय 2: नए राजा और उनके राज्य": [],
+          "अध्याय 3: दिल्ली: 12वीं से 15वीं शताब्दी": [],
+          "अध्याय 4: मुग़ल: 16वीं से 17वीं शताब्दी": [],
+          "अध्याय 5: जनजातियाँ, खानाबदोश और एक जगह बसे हुए समुदाय": [],
+          "अध्याय 6: ईश्वर से अनुराग": [],
+          "अध्याय 7: क्षेत्रीय संस्कृतियों का निर्माण": [],
+          "अध्याय 8: अठारहवीं शताब्दी में नए राजनीतिक गठन": []
+        },
+        "भूगोल": {
+          "अध्याय 1: पर्यावरण": [],
+          "अध्याय 2: हमारी पृथ्वी के अंदर": [],
+          "अध्याय 3: हमारी बदलती पृथ्वी": [],
+          "अध्याय 4: वायु": [],
+          "अध्याय 5: जल": [],
+          "अध्याय 6: मानव-पर्यावरण अन्योन्यक्रिया: उष्णकटिबंधीय एवं उपोष्ण प्रदेश": [],
+          "अध्याय 7: रेगिस्तान में जीवन": []
+        },
+        "नागरिक शास्त्र": {
+          "अध्याय 1: समानता": [],
+          "अध्याय 2: स्वास्थ्य में सरकार की भूमिका": [],
+          "अध्याय 3: राज्य शासन कैसे काम करता है": [],
+          "अध्याय 4: लड़के और लड़कियों के रूप में बड़ा होना": [],
+          "अध्याय 5: औरतों ने बदली दुनिया": [],
+          "अध्याय 6: संचार माध्यमों को समझना": [],
+          "अध्याय 7: हमारे आसपास के बाज़ार": [],
+          "अध्याय 8: बाज़ार में एक कमीज़": []
         }
       },
-      "Class 8": {
-        "Science": {
-          "Ch 1: Crop Production and Management": [
-            { q: "Which of the following is a Kharif crop?", options: ["Wheat", "Gram", "Paddy", "Pea"], answer: 2, explanation: "Paddy (rice) is sown in the rainy season (Kharif)." }
-          ]
+      "कक्षा 8": {
+        "विज्ञान": {
+          "अध्याय 1: फ़सल उत्पादन एवं प्रबंधन": [],
+          "अध्याय 2: सूक्ष्मजीव: मित्र एवं शत्रु": [],
+          "अध्याय 3: कोयला और पेट्रोलियम": [],
+          "अध्याय 4: दहन और ज्वाला": [],
+          "अध्याय 5: पौधे एवं जंतुओं का संरक्षण": [],
+          "अध्याय 6: जंतुओं में जनन": [],
+          "अध्याय 7: किशोरावस्था की ओर": [],
+          "अध्याय 8: बल तथा दाब": [],
+          "अध्याय 9: घर्षण": [],
+          "अध्याय 10: ध्वनि": [],
+          "अध्याय 11: विद्युत धारा के रासायनिक प्रभाव": [],
+          "अध्याय 12: कुछ प्राकृतिक परिघटनाएँ": [],
+          "अध्याय 13: प्रकाश": []
         },
-        "Maths": {
-          "Ch 1: Rational Numbers": [
-            { q: "The additive inverse of 3/7 is:", options: ["7/3", "-3/7", "-7/3", "0"], answer: 1, explanation: "3/7 + (-3/7) = 0." }
-          ]
+        "गणित": {
+          "अध्याय 1: परिमेय संख्याएँ": [],
+          "अध्याय 2: एक चर वाले रैखिक समीकरण": [],
+          "अध्याय 3: चतुर्भुजों को समझना": [],
+          "अध्याय 4: आँकड़ों का प्रबंधन": [],
+          "अध्याय 5: वर्ग और वर्गमूल": [],
+          "अध्याय 6: घन और घनमूल": [],
+          "अध्याय 7: राशियों की तुलना": [],
+          "अध्याय 8: बीजीय व्यंजक एवं सर्वसमिकाएँ": [],
+          "अध्याय 9: क्षेत्रमिति": [],
+          "अध्याय 10: घातांक और घात": [],
+          "अध्याय 11: सीधा और प्रतिलोम समानुपात": [],
+          "अध्याय 12: गुणनखंडन": [],
+          "अध्याय 13: आलेखों से परिचय": []
+        },
+        "इतिहास": {
+          "अध्याय 1: कैसे, कब और कहाँ": [],
+          "अध्याय 2: व्यापार से साम्राज्य तक": [],
+          "अध्याय 3: ग्रामीण क्षेत्र पर शासन चलाना": [],
+          "अध्याय 4: आदिवासी, दीकु और एक स्वर्ण युग की कल्पना": [],
+          "अध्याय 5: जब जनता बग़ावत करती है": [],
+          "अध्याय 6: देशी जनता को सभ्य बनाना, राष्ट्र को शिक्षित करना": [],
+          "अध्याय 7: महिलाएँ, जाति एवं सुधार": [],
+          "अध्याय 8: राष्ट्रीय आंदोलन का संघटन": []
+        },
+        "भूगोल": {
+          "अध्याय 1: संसाधन": [],
+          "अध्याय 2: भूमि, मृदा, जल, प्राकृतिक वनस्पति और वन्य जीवन संसाधन": [],
+          "अध्याय 3: कृषि": [],
+          "अध्याय 4: उद्योग": [],
+          "अध्याय 5: मानव संसाधन": []
+        },
+        "नागरिक शास्त्र": {
+          "अध्याय 1: भारतीय संविधान": [],
+          "अध्याय 2: धर्मनिरपेक्षता की समझ": [],
+          "अध्याय 3: संसद तथा क़ानूनों का निर्माण": [],
+          "अध्याय 4: न्यायपालिका": [],
+          "अध्याय 5: हाशियाकरण की समझ": [],
+          "अध्याय 6: हाशियाकरण से निपटना": [],
+          "अध्याय 7: जनसुविधाएँ": [],
+          "अध्याय 8: क़ानून और सामाजिक न्याय": []
         }
       },
-      "Class 9": {
-        "Science": {
-          "Ch 1: Matter in Our Surroundings": [
-            { q: "The SI unit of temperature is:", options: ["Celsius", "Fahrenheit", "Kelvin", "Joule"], answer: 2, explanation: "Kelvin (K) is the SI unit of temperature." }
-          ]
+      "कक्षा 9": {
+        "विज्ञान": {
+          "अध्याय 1: हमारे आसपास के पदार्थ": [],
+          "अध्याय 2: क्या हमारे आसपास के पदार्थ शुद्ध हैं": [],
+          "अध्याय 3: परमाणु एवं अणु": [],
+          "अध्याय 4: परमाणु की संरचना": [],
+          "अध्याय 5: जीवन की मौलिक इकाई": [],
+          "अध्याय 6: ऊतक": [],
+          "अध्याय 7: गति": [],
+          "अध्याय 8: बल तथा गति के नियम": [],
+          "अध्याय 9: गुरुत्वाकर्षण": [],
+          "अध्याय 10: कार्य तथा ऊर्जा": [],
+          "अध्याय 11: ध्वनि": [],
+          "अध्याय 12: खाद्य संसाधनों में सुधार": []
         },
-        "Maths": {
-          "Ch 1: Number Systems": [
-            { q: "Which of the following is an irrational number?", options: ["√4", "√9", "√2", "0.5"], answer: 2, explanation: "√2 is non-terminating and non-repeating." }
-          ]
+        "गणित": {
+          "अध्याय 1: संख्या पद्धति": [],
+          "अध्याय 2: बहुपद": [],
+          "अध्याय 3: निर्देशांक ज्यामिति": [],
+          "अध्याय 4: दो चरों वाले रैखिक समीकरण": [],
+          "अध्याय 5: यूक्लिड की ज्यामिति का परिचय": [],
+          "अध्याय 6: रेखाएँ और कोण": [],
+          "अध्याय 7: त्रिभुज": [],
+          "अध्याय 8: चतुर्भुज": [],
+          "अध्याय 9: वृत्त": [],
+          "अध्याय 10: हीरोन का सूत्र": [],
+          "अध्याय 11: पृष्ठीय क्षेत्रफल और आयतन": [],
+          "अध्याय 12: सांख्यिकी": []
+        },
+        "इतिहास": {
+          "अध्याय 1: फ़्रासीसी क्रांति": [],
+          "अध्याय 2: यूरोप में समाजवाद एवं रूसी क्रांति": [],
+          "अध्याय 3: नात्सीवाद और हिटलर का उदय": [],
+          "अध्याय 4: वन्य समाज एवं उपनिवेशवाद": [],
+          "अध्याय 5: आधुनिक विश्व में चरवाहे": []
+        },
+        "भूगोल": {
+          "अध्याय 1: भारत – आकार और स्थिति": [],
+          "अध्याय 2: भारत का भौतिक स्वरूप": [],
+          "अध्याय 3: अपवाह": [],
+          "अध्याय 4: जलवायु": [],
+          "अध्याय 5: प्राकृतिक वनस्पति तथा वन्य प्राणी": [],
+          "अध्याय 6: जनसंख्या": []
+        },
+        "राजनीति विज्ञान": {
+          "अध्याय 1: लोकतंत्र क्या? लोकतंत्र क्यों?": [],
+          "अध्याय 2: संविधान निर्माण": [],
+          "अध्याय 3: चुनावी राजनीति": [],
+          "अध्याय 4: संस्थाओं का कामकाज": [],
+          "अध्याय 5: लोकतांत्रिक अधिकार": []
+        },
+        "अर्थशास्त्र": {
+          "अध्याय 1: पालमपुर गाँव की कहानी": [],
+          "अध्याय 2: संसाधन के रूप में लोग": [],
+          "अध्याय 3: निर्धनता: एक चुनौती": [],
+          "अध्याय 4: भारत में खाद्य सुरक्षा": []
         }
       },
-      "Class 10": {
-        "Science": {
-          "Ch 1: Chemical Reactions and Equations": [
-            { q: "Which gas is evolved when dilute HCl reacts with zinc granules?", options: ["Oxygen", "Hydrogen", "Carbon dioxide", "Nitrogen"], answer: 1, explanation: "Zn + 2HCl → ZnCl2 + H2 (Hydrogen gas)." },
-            { q: "What is the pH value of pure water at 25°C?", options: ["5", "6", "7", "8"], answer: 2, explanation: "Pure water is neutral, so its pH is 7." }
+      "कक्षा 10": {
+        "विज्ञान": {
+          "अध्याय 1: रासायनिक अभिक्रियाएँ एवं समीकरण": [
+            {
+              q: "तनु हाइड्रोक्लोरिक अम्ल में ज़िंक के दाने डालने पर कौन-सी गैस निकलती है?",
+              options: ["ऑक्सीजन", "हाइड्रोजन", "कार्बन डाइऑक्साइड", "नाइट्रोजन"],
+              answer: 1,
+              explanation: "Zn + 2HCl → ZnCl2 + H2, इसलिए हाइड्रोजन गैस निकलती है।"
+            }
           ],
-          "Ch 10: The Human Eye": [
-            { q: "Which part of the human eye controls the size of the pupil?", options: ["Cornea", "Retina", "Iris", "Lens"], answer: 2, explanation: "The iris regulates the size of the pupil." }
-          ]
+          "अध्याय 2: अम्ल, क्षारक एवं लवण": [],
+          "अध्याय 3: धातु एवं अधातु": [],
+          "अध्याय 4: कार्बन एवं उसके यौगिक": [],
+          "अध्याय 5: जैव प्रक्रम": [],
+          "अध्याय 6: नियंत्रण एवं समन्वय": [],
+          "अध्याय 7: जीव जनन कैसे करते हैं": [],
+          "अध्याय 8: आनुवंशिकता": [],
+          "अध्याय 9: प्रकाश – परावर्तन तथा अपवर्तन": [],
+          "अध्याय 10: मानव नेत्र तथा रंगबिरंगा संसार": [],
+          "अध्याय 11: विद्युत": [],
+          "अध्याय 12: विद्युत धारा के चुंबकीय प्रभाव": [],
+          "अध्याय 13: हमारा पर्यावरण": []
         },
-        "Maths": {
-          "Ch 1: Real Numbers": [
-            { q: "HCF of 12 and 18 is:", options: ["2", "3", "6", "36"], answer: 2, explanation: "Common prime factors of 12 and 18 give HCF = 6." }
-          ]
+        "गणित": {
+          "अध्याय 1: वास्तविक संख्याएँ": [],
+          "अध्याय 2: बहुपद": [],
+          "अध्याय 3: दो चरों वाले रैखिक समीकरणों का युग्म": [],
+          "अध्याय 4: द्विघात समीकरण": [],
+          "अध्याय 5: समांतर श्रेढ़ियाँ": [],
+          "अध्याय 6: त्रिभुज": [],
+          "अध्याय 7: निर्देशांक ज्यामिति": [],
+          "अध्याय 8: त्रिकोणमिति का परिचय": [],
+          "अध्याय 9: त्रिकोणमिति के कुछ अनुप्रयोग": [],
+          "अध्याय 10: वृत्त": [],
+          "अध्याय 11: वृत्तों से संबंधित क्षेत्रफल": [],
+          "अध्याय 12: पृष्ठीय क्षेत्रफल और आयतन": [],
+          "अध्याय 13: सांख्यिकी": [],
+          "अध्याय 14: प्रायिकता": []
+        },
+        "इतिहास": {
+          "अध्याय 1: यूरोप में राष्ट्रवाद का उदय": [],
+          "अध्याय 2: भारत में राष्ट्रवाद": [],
+          "अध्याय 3: भूमंडलीकृत विश्व का बनना": [],
+          "अध्याय 4: औद्योगीकरण का युग": [],
+          "अध्याय 5: मुद्रण संस्कृति और आधुनिक दुनिया": []
+        },
+        "भूगोल": {
+          "अध्याय 1: संसाधन और विकास": [],
+          "अध्याय 2: वन एवं वन्यजीव संसाधन": [],
+          "अध्याय 3: जल संसाधन": [],
+          "अध्याय 4: कृषि": [],
+          "अध्याय 5: खनिज तथा ऊर्जा संसाधन": [],
+          "अध्याय 6: विनिर्माण उद्योग": [],
+          "अध्याय 7: राष्ट्रीय अर्थव्यवस्था की जीवन रेखाएँ": []
+        },
+        "राजनीति विज्ञान": {
+          "अध्याय 1: सत्ता की साझेदारी": [],
+          "अध्याय 2: संघवाद": [],
+          "अध्याय 3: जाति, धर्म और लैंगिक मसले": [],
+          "अध्याय 4: राजनीतिक दल": [],
+          "अध्याय 5: लोकतंत्र के परिणाम": []
+        },
+        "अर्थशास्त्र": {
+          "अध्याय 1: विकास": [],
+          "अध्याय 2: भारतीय अर्थव्यवस्था के क्षेत्रक": [],
+          "अध्याय 3: मुद्रा और साख": [],
+          "अध्याय 4: वैश्वीकरण और भारतीय अर्थव्यवस्था": [],
+          "अध्याय 5: उपभोक्ता अधिकार": []
         }
       },
-      "Class 11": {
-        "Physics": {
-          "Ch 1: Units and Measurements": [
-            { q: "The SI unit of force is:", options: ["Joule", "Newton", "Watt", "Pascal"], answer: 1, explanation: "Force is measured in Newton (N)." }
-          ]
+      "कक्षा 11": {
+        "भौतिकी": {
+          "अध्याय 1: मात्रक और मापन": [],
+          "अध्याय 2: सरल रेखा में गति": [],
+          "अध्याय 3: समतल में गति": [],
+          "अध्याय 4: गति के नियम": [],
+          "अध्याय 5: कार्य, ऊर्जा और शक्ति": [],
+          "अध्याय 6: कणों के निकाय तथा घूर्णी गति": [],
+          "अध्याय 7: गुरुत्वाकर्षण": [],
+          "अध्याय 8: ठोसों के यांत्रिक गुण": [],
+          "अध्याय 9: तरलों के यांत्रिक गुण": [],
+          "अध्याय 10: द्रव्य के तापीय गुण": [],
+          "अध्याय 11: ऊष्मागतिकी": [],
+          "अध्याय 12: अणुगति सिद्धांत": [],
+          "अध्याय 13: दोलन": [],
+          "अध्याय 14: तरंगें": []
         },
-        "Chemistry": {
-          "Ch 1: Some Basic Concepts of Chemistry": [
-            { q: "1 mole of any substance contains how many particles?", options: ["6.022 × 10²²", "6.022 × 10²³", "3.011 × 10²³", "1.6 × 10⁻¹⁹"], answer: 1, explanation: "Avogadro's number is 6.022 × 10²³." }
-          ]
+        "रसायन विज्ञान": {
+          "अध्याय 1: रसायन विज्ञान की कुछ मूल अवधारणाएँ": [],
+          "अध्याय 2: परमाणु की संरचना": [],
+          "अध्याय 3: तत्वों का वर्गीकरण एवं गुणधर्मों में आवर्तिता": [],
+          "अध्याय 4: रासायनिक आबंधन तथा आण्विक संरचना": [],
+          "अध्याय 5: ऊष्मागतिकी": [],
+          "अध्याय 6: साम्यावस्था": [],
+          "अध्याय 7: अपचयोपचय अभिक्रियाएँ": [],
+          "अध्याय 8: कार्बनिक रसायन – कुछ आधारभूत सिद्धांत तथा तकनीकें": [],
+          "अध्याय 9: हाइड्रोकार्बन": []
+        },
+        "जीव विज्ञान": {
+          "अध्याय 1: जीव जगत": [],
+          "अध्याय 2: जीव जगत का वर्गीकरण": [],
+          "अध्याय 3: वनस्पति जगत": [],
+          "अध्याय 4: प्राणि जगत": [],
+          "अध्याय 5: पुष्पी पादपों की आकारिकी": [],
+          "अध्याय 6: पुष्पी पादपों का शरीर": [],
+          "अध्याय 7: प्राणियों में संरचनात्मक संगठन": [],
+          "अध्याय 8: कोशिका: जीवन की इकाई": [],
+          "अध्याय 9: जैव अणु": [],
+          "अध्याय 10: कोशिका चक्र और कोशिका विभाजन": [],
+          "अध्याय 11: उच्च पादपों में प्रकाश-संश्लेषण": [],
+          "अध्याय 12: पादप में श्वसन": [],
+          "अध्याय 13: पादप वृद्धि एवं परिवर्धन": [],
+          "अध्याय 14: श्वसन और गैसों का विनिमय": [],
+          "अध्याय 15: शरीर द्रव तथा परिसंचरण": [],
+          "अध्याय 16: उत्सर्जी उत्पाद एवं उनका निष्कासन": [],
+          "अध्याय 17: गमन एवं संचलन": [],
+          "अध्याय 18: तंत्रकीय नियंत्रण एवं समन्वय": [],
+          "अध्याय 19: रासायनिक समन्वय तथा एकीकरण": []
+        },
+        "गणित": {
+          "अध्याय 1: समुच्चय": [],
+          "अध्याय 2: संबंध एवं फलन": [],
+          "अध्याय 3: त्रिकोणमितीय फलन": [],
+          "अध्याय 4: सम्मिश्र संख्याएँ और द्विघात समीकरण": [],
+          "अध्याय 5: रैखिक असमिकाएँ": [],
+          "अध्याय 6: क्रमचय और संचय": [],
+          "अध्याय 7: द्विपद प्रमेय": [],
+          "अध्याय 8: अनुक्रम तथा श्रेणी": [],
+          "अध्याय 9: सरल रेखाएँ": [],
+          "अध्याय 10: शंकु परिच्छेद": [],
+          "अध्याय 11: त्रिविमीय ज्यामिति का परिचय": [],
+          "अध्याय 12: सीमा और अवकलज": [],
+          "अध्याय 13: सांख्यिकी": [],
+          "अध्याय 14: प्रायिकता": []
         }
       },
-      "Class 12": {
-        "Physics": {
-          "Ch 1: Electric Charges and Fields": [
-            { q: "The SI unit of electric charge is:", options: ["Volt", "Ampere", "Coulomb", "Ohm"], answer: 2, explanation: "Electric charge is measured in Coulomb (C)." }
-          ]
+      "कक्षा 12": {
+        "भौतिकी": {
+          "अध्याय 1: वैद्युत आवेश तथा क्षेत्र": [],
+          "अध्याय 2: स्थिर वैद्युत विभव तथा धारिता": [],
+          "अध्याय 3: विद्युत धारा": [],
+          "अध्याय 4: गतिमान आवेश और चुंबकत्व": [],
+          "अध्याय 5: चुंबकत्व एवं द्रव्य": [],
+          "अध्याय 6: वैद्युतचुंबकीय प्रेरण": [],
+          "अध्याय 7: प्रत्यावर्ती धारा": [],
+          "अध्याय 8: वैद्युतचुंबकीय तरंगें": [],
+          "अध्याय 9: किरण प्रकाशिकी एवं प्रकाशिक यंत्र": [],
+          "अध्याय 10: तरंग प्रकाशिकी": [],
+          "अध्याय 11: विकिरण तथा द्रव्य की द्वैत प्रकृति": [],
+          "अध्याय 12: परमाणु": [],
+          "अध्याय 13: नाभिक": [],
+          "अध्याय 14: अर्धचालक इलेक्ट्रॉनिकी": []
         },
-        "Chemistry": {
-          "Ch 1: Solutions": [
-            { q: "Molarity is defined as moles of solute per:", options: ["kg of solvent", "litre of solution", "litre of solvent", "100 g of solution"], answer: 1, explanation: "Molarity (M) = moles of solute / volume of solution in litres." }
-          ]
+        "रसायन विज्ञान": {
+          "अध्याय 1: विलयन": [],
+          "अध्याय 2: वैद्युतरसायन": [],
+          "अध्याय 3: रासायनिक बलगतिकी": [],
+          "अध्याय 4: d- एवं f-ब्लॉक के तत्व": [],
+          "अध्याय 5: उपसहसंयोजन यौगिक": [],
+          "अध्याय 6: हैलोऐल्केन तथा हैलोऐरीन": [],
+          "अध्याय 7: ऐल्कोहॉल, फ़ीनॉल एवं ईथर": [],
+          "अध्याय 8: ऐल्डिहाइड, कीटोन एवं कार्बोक्सिलिक अम्ल": [],
+          "अध्याय 9: ऐमीन": [],
+          "अध्याय 10: जैव अणु": []
+        },
+        "जीव विज्ञान": {
+          "अध्याय 1: पुष्पी पादपों में लैंगिक जनन": [],
+          "अध्याय 2: मानव जनन": [],
+          "अध्याय 3: जनन स्वास्थ्य": [],
+          "अध्याय 4: वंशागति तथा विविधता के सिद्धांत": [],
+          "अध्याय 5: वंशागति के आण्विक आधार": [],
+          "अध्याय 6: विकास": [],
+          "अध्याय 7: मानव स्वास्थ्य तथा रोग": [],
+          "अध्याय 8: मानव कल्याण में सूक्ष्मजीव": [],
+          "अध्याय 9: जैव प्रौद्योगिकी – सिद्धांत व प्रक्रम": [],
+          "अध्याय 10: जैव प्रौद्योगिकी एवं उसके उपयोग": [],
+          "अध्याय 11: जीव और समष्टियाँ": [],
+          "अध्याय 12: पारितंत्र": [],
+          "अध्याय 13: जैव विविधता एवं संरक्षण": []
+        },
+        "गणित": {
+          "अध्याय 1: संबंध एवं फलन": [],
+          "अध्याय 2: प्रतिलोम त्रिकोणमितीय फलन": [],
+          "अध्याय 3: आव्यूह": [],
+          "अध्याय 4: सारणिक": [],
+          "अध्याय 5: सांतत्य तथा अवकलनीयता": [],
+          "अध्याय 6: अवकलज के अनुप्रयोग": [],
+          "अध्याय 7: समाकलन": [],
+          "अध्याय 8: समाकलनों के अनुप्रयोग": [],
+          "अध्याय 9: अवकल समीकरण": [],
+          "अध्याय 10: सदिश बीजगणित": [],
+          "अध्याय 11: त्रिविमीय ज्यामिति": [],
+          "अध्याय 12: रैखिक प्रोग्रामन": [],
+          "अध्याय 13: प्रायिकता": []
         }
       }
     };
@@ -214,7 +542,7 @@
 
     function goClasses() {
       clearInterval(timerInterval);
-      document.getElementById("headerInfo").textContent = "Class 6–12";
+      document.getElementById("headerInfo").textContent = "कक्षा 6–12";
       const grid = document.getElementById("classGrid");
       grid.innerHTML = "";
       Object.keys(ncertData).forEach(cls => {
@@ -253,7 +581,7 @@
       Object.keys(chapters).forEach(ch => {
         const btn = document.createElement("button");
         btn.className = "chapter-btn";
-        btn.innerHTML = `${ch} <span>${chapters[ch].length} Qs</span>`;
+        btn.innerHTML = `${ch} <span>${chapters[ch].length} प्रश्न</span>`;
         btn.onclick = () => { selectedChapter = ch; startTest(); };
         list.appendChild(btn);
       });
@@ -261,7 +589,12 @@
     }
 
     function startTest() {
-      questions = ncertData[selectedClass][selectedSubject][selectedChapter];
+      const chQuestions = ncertData[selectedClass][selectedSubject][selectedChapter];
+      if (!chQuestions || chQuestions.length === 0) {
+        alert("इस अध्याय के प्रश्न जल्द ही जोड़े जाएंगे।");
+        return;
+      }
+      questions = chQuestions;
       current = 0;
       answers = Array(questions.length).fill(null);
       submitted = false;
@@ -292,15 +625,16 @@
 
     function renderQuestion() {
       const item = questions[current];
-      document.getElementById("qCounter").textContent = `Q ${current + 1} / ${questions.length}`;
+      document.getElementById("qCounter").textContent = `प्रश्न ${current + 1} / ${questions.length}`;
       document.getElementById("questionText").textContent = item.q;
       const box = document.getElementById("optionsBox");
       box.innerHTML = "";
 
+      const labels = ["क", "ख", "ग", "घ"];
       item.options.forEach((opt, idx) => {
         const b = document.createElement("button");
         b.className = "option";
-        b.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+        b.textContent = `${labels[idx] || idx + 1}. ${opt}`;
         if (answers[current] === idx) b.classList.add("selected");
         if (submitted) {
           if (idx === item.answer) b.classList.add("correct");
@@ -317,7 +651,7 @@
       const exp = document.getElementById("explanationBox");
       if (submitted) {
         exp.classList.remove("hidden");
-        exp.textContent = `Explanation: ${item.explanation}`;
+        exp.textContent = `व्याख्या: ${item.explanation}`;
       } else {
         exp.classList.add("hidden");
       }
@@ -351,7 +685,7 @@
       });
       const score = (correct * 1 - wrong * 0.25).toFixed(2);
       document.getElementById("scoreText").textContent =
-        `Score: ${score} / ${questions.length} | Correct: ${correct} | Wrong: ${wrong} | Unattempted: ${unattempted}`;
+        `अंक: ${score} / ${questions.length} | सही: ${correct} | ग़लत: ${wrong} | बिना प्रयास: ${unattempted}`;
       document.getElementById("resultCard").classList.remove("hidden");
       renderQuestion();
     }
@@ -364,52 +698,4 @@
 </body>
 </html>
 
-        if (ans === null) unattempted++;
-        else if (ans === questions[i].answer) correct++;
-        else wrong++;
-      });
-      const score = (correct * 1 - wrong * 0.25).toFixed(2);
-      document.getElementById("scoreText").textContent =
-        `Score: ${score} / ${questions.length} | Correct: ${correct} | Wrong: ${wrong} | Unattempted: ${unattempted}`;
-      resultCard.style.display = "block";
-      render();
-    }
-
-    document.getElementById("prevBtn").onclick = () => {
-      if (current > 0) { current--; render(); }
-    };
-    document.getElementById("nextBtn").onclick = () => {
-      if (current < questions.length - 1) { current++; render(); }
-    };
-    document.getElementById("clearBtn").onclick = () => {
-      if (!submitted) { answers[current] = null; render(); }
-    };
-    document.getElementById("submitBtn").onclick = submitTest;
-    document.getElementById("reviewBtn").onclick = () => {
-      current = 0;
-      render();
-      document.getElementById("testCard").scrollIntoView({ behavior: "smooth" });
-    };
-    document.getElementById("restartBtn").onclick = () => {
-      answers = Array(questions.length).fill(null);
-      submitted = false;
-      current = 0;
-      timeLeft = 300;
-      resultCard.style.display = "none";
-      render();
-    };
-
-    setInterval(() => {
-      if (submitted) return;
-      timeLeft--;
-      const m = String(Math.floor(Math.max(0, timeLeft) / 60)).padStart(2, "0");
-      const s = String(Math.max(0, timeLeft) % 60).padStart(2, "0");
-      timerEl.textContent = `${m}:${s}`;
-      if (timeLeft <= 0) submitTest();
-    }, 1000);
-
-    render();
-  </script>
-</body>
-</html>
 
